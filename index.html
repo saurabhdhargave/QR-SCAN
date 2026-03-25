@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code Styling custom</title>
+    <!-- <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script> -->
+    <script src="main.js"></script>
+</head>
+
+<body style="text-align: center;">
+    <div id="canvas"></div>
+    <script type="text/javascript">
+
+        const qrCode = new QRCodeStyling({
+            width: 450,
+            height: 450,
+            type: "svg",
+            data: "https://google.com",
+            //image: "sw_logo.svg",
+             image: "google-logo.svg",
+            dotsOptions: {
+                color: "#000",        //dot will change into any color     
+                type: "extra-rounded"       // rounded, square, cornersSquare, dots, extra-rounded, classy, classy-rounded
+            },
+            backgroundOptions: {
+                color: "#fff",        //background is black can change 
+            },
+            imageOptions: {
+                crossOrigin: "anonymous",
+                margin: 6
+            },
+            cornersSquareOptions: {
+                color: "#000"       //corner option is orange you can use it or not
+            },
+            cornersDotOptions: {
+                color: "#000"
+            }
+        });
+
+        qrCode.append(document.getElementById("canvas"));
+        // qrCode.download({ name: "qr", extension: "svg" });
+    </script>
+</body>
+
+</html>
